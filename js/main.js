@@ -19,6 +19,8 @@ themeButton.addEventListener("click", () => {
 });
 showTheme();
 
+document.getElementById("year").textContent = new Date().getFullYear();
+
 /* Viridis, trimmed at the end that would vanish into each background */
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 const MAPS = {
