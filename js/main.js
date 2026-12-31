@@ -7,8 +7,9 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const themeButton = document.getElementById("theme");
 const isDark = () => root.dataset.theme === "dark";
 function showTheme() {
-  themeButton.textContent = isDark() ? "Light" : "Dark";
-  themeButton.setAttribute("aria-label", `Switch to ${isDark() ? "light" : "dark"} theme`);
+  const text = themeButton.dataset;
+  themeButton.textContent = isDark() ? text.light : text.dark;
+  themeButton.setAttribute("aria-label", isDark() ? text.lightLabel : text.darkLabel);
   document.querySelector('meta[name="theme-color"]').content = isDark() ? "#0d0b1c" : "#e8ecee";
 }
 themeButton.addEventListener("click", () => {
@@ -24,6 +25,8 @@ const MAPS = {
   light: ["#440154", "#3b528b", "#21918c", "#35a862", "#9ccb23"].flatMap(rgb),
   dark: ["#6a4fc4", "#4a7fd0", "#21a99a", "#5ec962", "#d8e219"].flatMap(rgb),
 };
+
+const WEIGHTS = new URL("../model/weights/", import.meta.url);
 
 /* Half-extent of each trained shape in its own coordinates */
 const EXTENT = { name: [1.76, 0.36], "name-tall": [0.96, 1.0], simpsons: [0.84, 1.1], ev: [1.72, 1.02], load: [1.72, 1.08], hedging: [1.72, 1.1] };
@@ -90,7 +93,7 @@ async function live() {
   const ask = (shape) => {
     if (!models.has(shape)) {
       models.set(shape, null);
-      gpu.load(`model/weights/${shape}.bin`).then((m) => models.set(shape, m)).catch(() => {});
+      gpu.load(`${WEIGHTS}${shape}.bin`).then((m) => models.set(shape, m)).catch(() => {});
     }
     return models.get(shape);
   };
@@ -183,7 +186,7 @@ function still() {
     const { scene, s } = at(target());
     if (!cache.has(scene.shape)) {
       cache.set(scene.shape, null);
-      fetch(`model/weights/${scene.shape}.points.bin`).then((r) => r.arrayBuffer()).then((b) => { cache.set(scene.shape, new Int16Array(b)); redraw(); });
+      fetch(`${WEIGHTS}${scene.shape}.points.bin`).then((r) => r.arrayBuffer()).then((b) => { cache.set(scene.shape, new Int16Array(b)); redraw(); });
     }
     const pts = cache.get(scene.shape), past = about.getBoundingClientRect().top < innerHeight * 0.5;
     if (!pts || past) return;
@@ -208,6 +211,26 @@ function still() {
   addEventListener("resize", redraw);
   themeButton.addEventListener("click", redraw);
   redraw();
+}
+
+/* Changing language keeps the place: texts differ in length, so remember the block and how far into it */
+const blocks = [...document.querySelectorAll(".scene, .portrait, .intro, .group, .contact")];
+const line = () => innerHeight * 0.4;
+document.getElementById("language").addEventListener("click", () => {
+  const box = (el) => el.getBoundingClientRect();
+  const i = blocks.findLastIndex((el) => box(el).top <= line());
+  if (scrollY < 1 || i < 0) return;
+  try { sessionStorage.setItem("place", JSON.stringify([i, (line() - box(blocks[i]).top) / box(blocks[i]).height])); } catch { /* private mode */ }
+});
+let place = null;
+try {
+  place = JSON.parse(sessionStorage.getItem("place"));
+  sessionStorage.removeItem("place");
+} catch { /* private mode */ }
+if (place) {
+  await document.fonts.ready;
+  const box = blocks[place[0]].getBoundingClientRect();
+  scrollTo({ top: scrollY + box.top + place[1] * box.height - line(), behavior: "instant" });
 }
 
 measure();

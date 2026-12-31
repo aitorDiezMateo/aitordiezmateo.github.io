@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <!-- Written by i18n/build.py: edit index.html and i18n/es.json instead -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aitor Díez Mateo | Machine Learning y Ciencia de Datos</title>
+  <meta name="description" content="Aitor Díez Mateo, estudiante de Ingeniería Informática y Ciencia de Datos e IA. Desarrollo sistemas de machine learning para predicción energética, optimización y finanzas cuantitativas.">
+  <link rel="canonical" href="https://aitordiez.com/es/">
+  <link rel="alternate" hreflang="en" href="https://aitordiez.com/">
+  <link rel="alternate" hreflang="es" href="https://aitordiez.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://aitordiez.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aitordiez.com/es/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Aitor Díez Mateo">
+  <meta property="og:description" content="Machine Learning, Ciencia de Datos, IA Aplicada">
+  <meta property="og:image" content="https://aitordiez.com/images/og-es.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e8ecee">
+  <link rel="icon" href="/images/memoji_AitorDiez.ico">
+  <script>
+    try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+  <link rel="preload" href="/fonts/MonaSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work">Saltar a los proyectos</a>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="corner">
+    <a class="pill" id="language" href="/" hreflang="en" lang="en" aria-label="EN, view in English">EN</a>
+    <button class="pill" type="button" id="theme" aria-label="Cambiar a tema oscuro" data-dark="Oscuro" data-dark-label="Cambiar a tema oscuro" data-light="Claro" data-light-label="Cambiar a tema claro">Oscuro</button>
+  </div>
+
+  <main>
+    <section class="scene hero" data-shape="name" data-shape-tall="name-tall" data-fit="contain">
+      <div class="pin">
+        <div class="figure"></div>
+        <div class="copy">
+          <div>
+            <h1>Aitor Díez Mateo</h1>
+            <p>Machine Learning, Ciencia&nbsp;de&nbsp;Datos, IA&nbsp;Aplicada</p>
+          </div>
+          <div class="actions">
+            <a class="button solid" href="mailto:aitor10mateo@gmail.com">Contacto</a>
+            <a class="button" href="/files/CV_AitorDiezMateo.pdf" hreflang="en" target="_blank" rel="noopener noreferrer">Ver CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="work">
+      <h2 class="sr-only">Proyectos</h2>
+
+      <section class="scene load" data-shape="load" data-fit="stretch" data-fade>
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>Predicción de carga energética</h3>
+            <p>Un pipeline en dos etapas para predecir a corto plazo la carga energética de edificios. Separa la forma de la curva diaria de la magnitud del pico y alcanza un R²&nbsp;=&nbsp;0,83, con una mejora del 26&nbsp;% en varianza explicada frente al mejor modelo de referencia.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/clustering-hybrid-load-forecasting" target="_blank" rel="noopener noreferrer">Ver código<span class="sr-only"> de Predicción de carga energética</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene hedging" data-shape="hedging" data-fit="stretch">
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>Cobertura de opciones con Deep Reinforcement Learning</h3>
+            <p>Agentes SAC y TD3 que aprenden, a partir de trayectorias de precios simuladas, a cubrir opciones del S&amp;P&nbsp;500 con costes de transacción realistas. Evaluados fuera de muestra con datos reales de mercado de 2004 a 2025.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/DeepHedging" target="_blank" rel="noopener noreferrer">Ver código<span class="sr-only"> de Cobertura de opciones con Deep Reinforcement Learning</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene ev" data-shape="ev" data-fit="stretch" data-fade>
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>Detección de carga de vehículos eléctricos</h3>
+            <p>Un algoritmo basado en reglas que detecta las sesiones de carga de vehículos eléctricos directamente en el consumo eléctrico total del hogar, sin contadores adicionales ni datos etiquetados. Publicado en Splitech 2026.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/algorithmic-thresholding-and-baseline-detection-for-ev-charging-detection" target="_blank" rel="noopener noreferrer">Ver código<span class="sr-only"> de Detección de carga de vehículos eléctricos</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene simpsons" data-shape="simpsons" data-fit="contain">
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>Simpsons DaVinci</h3>
+            <p>Un estudio comparativo de modelos generativos (DCGAN, Wasserstein GAN, un Autoencoder-GAN y StyleGAN2) entrenados para sintetizar imágenes con el estilo de dibujo de Los Simpsons.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/Simpsons-DaVinci" target="_blank" rel="noopener noreferrer">Ver código<span class="sr-only"> de Simpsons DaVinci</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="about" id="about">
+      <div class="portrait">
+        <img src="/images/aitor-828.webp" srcset="/images/aitor-560.webp 560w, /images/aitor-828.webp 828w" sizes="(min-width: 60rem) 34vw, 90vw" width="828" height="1035" loading="lazy" decoding="async" alt="Aitor sonriendo con una camisa azul claro, con palmeras y una fuente detrás">
+      </div>
+      <div class="bio">
+        <div class="intro">
+          <h2>Hola, soy Aitor</h2>
+          <p class="lead">Soy estudiante de último curso de Ingeniería Informática y Ciencia de Datos e IA en la Universidad de Deusto. Aplico el machine learning a sistemas energéticos, optimización y problemas cuantitativos.</p>
+          <p class="lead">Me importan las ideas que se sostienen fuera del notebook: modelos interpretables, evaluación honesta y resultados que siguen teniendo sentido con datos reales.</p>
+        </div>
+
+        <div class="group">
+          <h3>Experiencia</h3>
+          <div class="entry">
+            <h4>Data Scientist en prácticas</h4>
+            <p class="meta">McKinsey &amp; Company, QuantumBlack<br>Junio - julio de 2026</p>
+            <p>Desarrollé un pipeline de GenAI de principio a fin que extrae automáticamente las intenciones de los clientes y los patrones de interacción a partir de transcripciones de call center.</p>
+          </div>
+          <div class="entry">
+            <h4>Becario de investigación en Machine Learning</h4>
+            <p class="meta">DeustoTech, Deusto Sustainable Research Group<br>Febrero de 2025 - junio de 2026</p>
+            <p>Investigué métodos basados en datos para sistemas energéticos en edificios, bajo la supervisión del <a href="https://www.robertogaray.com" target="_blank" rel="noopener noreferrer">Dr. Roberto Garay-Martinez</a>, con tres artículos revisados por pares en coautoría.</p>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Formación</h3>
+          <div class="entry">
+            <h4>Doble Grado en Ingeniería Informática y Ciencia de Datos e Inteligencia Artificial</h4>
+            <p class="meta">Universidad de Deusto, Bilbao<br>Septiembre de 2022 - junio de 2027</p>
+            <p>Nota media de 9,30 / 10, con matrícula de honor en ~40&nbsp;% de las asignaturas.</p>
+          </div>
+          <div class="entry">
+            <h4>Programa de intercambio académico</h4>
+            <p class="meta">Wilfrid Laurier University, Waterloo, Canadá<br>Septiembre - diciembre de 2026</p>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Publicaciones</h3>
+          <div class="entry">
+            <h4 lang="en">Hybrid Machine Learning Approach for Short-Term Load Forecasting in Small Commercial Buildings</h4>
+            <p class="meta">ITISE 2026 (Engineering Proceedings, MDPI)</p>
+          </div>
+          <div class="entry">
+            <h4 lang="en">Algorithmic Thresholding and Baseline Detection for Residential EV Charging Event Identification</h4>
+            <p class="meta">Splitech 2026</p>
+          </div>
+          <div class="entry">
+            <h4 lang="en">Structured Analysis of Heat Pump Usage in Buildings and Load Optimization for Optimal Management of Loads</h4>
+            <p class="meta">Splitech 2026</p>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Reconocimientos</h3>
+          <div class="entry">
+            <h4>IBM OA6 University Challenge</h4>
+            <p class="meta">Junio de 2026</p>
+            <p>Finalista nacional. Diseñé la arquitectura de <em>Repsol Apex</em>, una solución de IA agéntica, con la mentoría de IBM Consulting y de la dirección de Data &amp; AI de Repsol.</p>
+          </div>
+          <div class="entry">
+            <h4>Beca de investigación Ikasiker</h4>
+            <p class="meta">Enero - junio de 2026</p>
+            <p>Beca de investigación competitiva del Gobierno Vasco, con el primer puesto en la Facultad de Ingeniería y el segundo de toda la universidad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="copy">
+        <h2>Contacto</h2>
+        <a class="email" href="mailto:aitor10mateo@gmail.com">aitor10mateo<wbr>@gmail.com</a>
+        <p class="links">
+          <a class="link" href="https://www.linkedin.com/in/aitordiezmateo" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="link" href="https://github.com/aitorDiezMateo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="link" href="/files/CV_AitorDiezMateo.pdf" hreflang="en" target="_blank" rel="noopener noreferrer">CV</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Aitor Díez Mateo</p>
+    <p>Los puntos de esta página los generan en tu navegador pequeñas redes neuronales entrenadas con flow matching. <a href="https://github.com/aitorDiezMateo/aitordiezmateo.github.io/tree/main/model" target="_blank" rel="noopener noreferrer">Ver cómo se entrenaron</a></p>
+  </footer>
+</body>
+</html>

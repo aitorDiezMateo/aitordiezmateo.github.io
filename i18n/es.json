@@ -1,0 +1,91 @@
+{
+  "translate": {
+    "Aitor Díez Mateo | Machine Learning &amp; Data Science": "Aitor Díez Mateo | Machine Learning y Ciencia de Datos",
+    "Aitor Díez Mateo, Computer Engineering and Data Science &amp; AI student building machine learning systems for energy forecasting, optimization, and quantitative finance.": "Aitor Díez Mateo, estudiante de Ingeniería Informática y Ciencia de Datos e IA. Desarrollo sistemas de machine learning para predicción energética, optimización y finanzas cuantitativas.",
+    "Machine Learning, Data Science, Applied AI": "Machine Learning, Ciencia de Datos, IA Aplicada",
+    "Machine Learning, Data Science, Applied&nbsp;AI": "Machine Learning, Ciencia&nbsp;de&nbsp;Datos, IA&nbsp;Aplicada",
+    "https://aitordiez.com/images/og.png": "https://aitordiez.com/images/og-es.png",
+
+    "Skip to projects": "Saltar a los proyectos",
+    "Dark": "Oscuro",
+    "Light": "Claro",
+    "Switch to dark theme": "Cambiar a tema oscuro",
+    "Switch to light theme": "Cambiar a tema claro",
+
+    "Get in touch": "Contacto",
+    "View résumé": "Ver CV",
+    "Résumé": "CV",
+    "Projects": "Proyectos",
+    "View code": "Ver código",
+
+    "Energy Load Forecasting": "Predicción de carga energética",
+    "for Energy Load Forecasting": "de Predicción de carga energética",
+    "A two-stage pipeline for short-term building energy loads that decouples daily load shape from peak magnitude, reaching R²&nbsp;=&nbsp;0.83 and a 26% improvement in explained variance over the strongest baseline.": "Un pipeline en dos etapas para predecir a corto plazo la carga energética de edificios. Separa la forma de la curva diaria de la magnitud del pico y alcanza un R²&nbsp;=&nbsp;0,83, con una mejora del 26&nbsp;% en varianza explicada frente al mejor modelo de referencia.",
+
+    "Deep Reinforcement Learning for Option Hedging": "Cobertura de opciones con Deep Reinforcement Learning",
+    "for Deep Reinforcement Learning for Option Hedging": "de Cobertura de opciones con Deep Reinforcement Learning",
+    "SAC and TD3 agents that learn to hedge S&amp;P&nbsp;500 options with realistic transaction costs from simulated price paths, evaluated out-of-sample on real market data from 2004 to 2025.": "Agentes SAC y TD3 que aprenden, a partir de trayectorias de precios simuladas, a cubrir opciones del S&amp;P&nbsp;500 con costes de transacción realistas. Evaluados fuera de muestra con datos reales de mercado de 2004 a 2025.",
+
+    "EV Charging Detection": "Detección de carga de vehículos eléctricos",
+    "for EV Charging Detection": "de Detección de carga de vehículos eléctricos",
+    "A rule-based algorithm that detects electric vehicle charging sessions directly from aggregate household power consumption, with no sub-metering or labeled data required. Published at Splitech 2026.": "Un algoritmo basado en reglas que detecta las sesiones de carga de vehículos eléctricos directamente en el consumo eléctrico total del hogar, sin contadores adicionales ni datos etiquetados. Publicado en Splitech 2026.",
+
+    "for Simpsons DaVinci": "de Simpsons DaVinci",
+    "A comparative study of generative models (DCGAN, Wasserstein GAN, an Autoencoder-GAN, and StyleGAN2) trained to synthesize images in The Simpsons' cartoon style.": "Un estudio comparativo de modelos generativos (DCGAN, Wasserstein GAN, un Autoencoder-GAN y StyleGAN2) entrenados para sintetizar imágenes con el estilo de dibujo de Los Simpsons.",
+
+    "Aitor smiling in a light blue shirt, with palm trees and a fountain behind": "Aitor sonriendo con una camisa azul claro, con palmeras y una fuente detrás",
+    "Hi, I'm Aitor": "Hola, soy Aitor",
+    "I'm a final-year Computer Engineering and Data Science &amp; AI student at the University of Deusto, applying machine learning to energy systems, optimization, and quantitative problems.": "Soy estudiante de último curso de Ingeniería Informática y Ciencia de Datos e IA en la Universidad de Deusto. Aplico el machine learning a sistemas energéticos, optimización y problemas cuantitativos.",
+    "I care about ideas that hold up outside the notebook: interpretable models, honest evaluation, and results that still make sense on real data.": "Me importan las ideas que se sostienen fuera del notebook: modelos interpretables, evaluación honesta y resultados que siguen teniendo sentido con datos reales.",
+
+    "Experience": "Experiencia",
+    "Data Scientist Intern": "Data Scientist en prácticas",
+    "June 2026 - July 2026": "Junio - julio de 2026",
+    "Built an end-to-end GenAI pipeline that automatically extracts customer intents and interaction patterns from call-center transcriptions.": "Desarrollé un pipeline de GenAI de principio a fin que extrae automáticamente las intenciones de los clientes y los patrones de interacción a partir de transcripciones de call center.",
+    "Machine Learning Research Intern": "Becario de investigación en Machine Learning",
+    "Feb 2025 - June 2026": "Febrero de 2025 - junio de 2026",
+    "Researched data-driven methods for building energy systems under the supervision of": "Investigué métodos basados en datos para sistemas energéticos en edificios, bajo la supervisión del",
+    ", co-authoring three peer-reviewed papers.": ", con tres artículos revisados por pares en coautoría.",
+
+    "Education": "Formación",
+    "Dual B.Sc. in Computer Engineering and Data Science &amp; AI": "Doble Grado en Ingeniería Informática y Ciencia de Datos e Inteligencia Artificial",
+    "University of Deusto, Bilbao": "Universidad de Deusto, Bilbao",
+    "Sept 2022 - June 2027": "Septiembre de 2022 - junio de 2027",
+    "Average grade 9.30 / 10, with highest honors in ~40% of courses.": "Nota media de 9,30 / 10, con matrícula de honor en ~40&nbsp;% de las asignaturas.",
+    "Academic Exchange Program": "Programa de intercambio académico",
+    "Wilfrid Laurier University, Waterloo, Canada": "Wilfrid Laurier University, Waterloo, Canadá",
+    "Sept 2026 - Dec 2026": "Septiembre - diciembre de 2026",
+
+    "Publications": "Publicaciones",
+
+    "Recognition": "Reconocimientos",
+    "June 2026": "Junio de 2026",
+    "National Finalist, architecting": "Finalista nacional. Diseñé la arquitectura de",
+    ", an agentic AI solution, under mentorship from IBM Consulting and Repsol's Head of Data &amp; AI.": ", una solución de IA agéntica, con la mentoría de IBM Consulting y de la dirección de Data &amp; AI de Repsol.",
+    "Ikasiker Research Fellowship": "Beca de investigación Ikasiker",
+    "Jan 2026 - June 2026": "Enero - junio de 2026",
+    "Competitive research grant from the Basque Government, ranked 1st in the Faculty of Engineering and 2nd university-wide.": "Beca de investigación competitiva del Gobierno Vasco, con el primer puesto en la Facultad de Ingeniería y el segundo de toda la universidad.",
+
+    "The points on this page are sampled in your browser by small neural networks trained with flow matching.": "Los puntos de esta página los generan en tu navegador pequeñas redes neuronales entrenadas con flow matching.",
+    "See how they were trained": "Ver cómo se entrenaron"
+  },
+  "keep": [
+    "Aitor Díez Mateo",
+    "© 2026 Aitor Díez Mateo",
+    "Simpsons DaVinci",
+    "McKinsey &amp; Company, QuantumBlack",
+    "DeustoTech, Deusto Sustainable Research Group",
+    "Dr. Roberto Garay-Martinez",
+    "Hybrid Machine Learning Approach for Short-Term Load Forecasting in Small Commercial Buildings",
+    "Algorithmic Thresholding and Baseline Detection for Residential EV Charging Event Identification",
+    "Structured Analysis of Heat Pump Usage in Buildings and Load Optimization for Optimal Management of Loads",
+    "ITISE 2026 (Engineering Proceedings, MDPI)",
+    "Splitech 2026",
+    "IBM OA6 University Challenge",
+    "Repsol Apex",
+    "aitor10mateo",
+    "@gmail.com",
+    "LinkedIn",
+    "GitHub"
+  ]
+}
