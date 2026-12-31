@@ -1,82 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aitor Díez Mateo — Machine Learning & Data Science</title>
-  <meta name="description" content="Aitor Díez Mateo — Computer Engineering and Data Science & AI student building machine learning systems for energy forecasting, optimization, and quantitative finance.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aitor Díez Mateo | Machine Learning &amp; Data Science</title>
+  <meta name="description" content="Aitor Díez Mateo, Computer Engineering and Data Science &amp; AI student building machine learning systems for energy forecasting, optimization, and quantitative finance.">
+  <link rel="canonical" href="https://aitordiez.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aitordiez.com/">
+  <meta property="og:title" content="Aitor Díez Mateo">
+  <meta property="og:description" content="Machine Learning, Data Science, Quantitative Systems">
+  <meta property="og:image" content="https://aitordiez.com/images/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e8ecee">
   <link rel="icon" href="images/memoji_AitorDiez.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+  <link rel="preload" href="fonts/MonaSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
 </head>
-<body class="landing-page">
-  <!-- Navbar -->
-  <nav>
-    <div class="nav-left">
-      <a href="/" class="brand">Aitor Díez Mateo</a>
-    </div>
-    <div class="nav-right">
-      <input type="checkbox" id="nav-toggle" class="nav-toggle">
-      <ul class="nav-menu">
-        <li><a href="/" class="active">Home</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/projects/">Projects</a></li>
-        <li><a href="mailto:aitor10mateo@gmail.com" class="nav-contact">Contact</a></li>
-      </ul>
-      <label for="nav-toggle" class="hamburger">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </label>
-    </div>
-  </nav>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <button class="theme" type="button" id="theme" aria-label="Switch to dark theme">Dark</button>
 
-  <!-- Main landing section -->
   <main>
-    <section class="hero" id="hero">
-      <canvas class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-grid-overlay" aria-hidden="true"></div>
-      <div class="hero-scrim" aria-hidden="true"></div>
-
-      <div class="hero-inner">
-        <p class="hero-eyebrow">Hi, I'm</p>
-        <h1 class="hero-title">
-          <span class="hero-title-line">Aitor Díez</span>
-          <span class="hero-title-line hero-title-accent">Mateo</span>
-        </h1>
-        <p class="hero-role">Machine Learning<span class="hero-role-sep">/</span>Data Science<span class="hero-role-sep">/</span>Quantitative Systems</p>
-        <p class="hero-desc" id="hero-desc"></p>
-        <div class="hero-actions">
-          <a class="btn btn-primary magnetic" href="mailto:aitor10mateo@gmail.com">Get in touch</a>
-          <a class="btn btn-outline magnetic" href="files/CV_AitorDiezMateo.pdf" target="_blank" rel="noopener noreferrer">View résumé</a>
-        </div>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/aitordiezmateo" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn Profile">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.114 20.452H3.558V9h3.556v11.452z"/></svg>
-          </a>
-          <a href="https://github.com/aitorDiezMateo" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub Profile">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.25 3.33.95.1-.74.4-1.25.72-1.54-2.53-.29-5.19-1.27-5.19-5.65 0-1.25.44-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.17a10.9 10.9 0 0 1 5.78 0c2.2-1.48 3.16-1.17 3.16-1.17.63 1.58.23 2.75.12 3.04.74.8 1.18 1.82 1.18 3.07 0 4.39-2.67 5.36-5.21 5.64.41.36.77 1.05.77 2.13 0 1.54-.01 2.78-.01 3.16 0 .3.2.66.79.55A11.03 11.03 0 0 0 23.02 11.5C23.02 5.24 18.27.5 12 .5z"/></svg>
-          </a>
+    <section class="scene hero" data-shape="name" data-shape-tall="name-tall" data-fit="contain">
+      <div class="pin">
+        <div class="figure"></div>
+        <div class="copy">
+          <div>
+            <h1>Aitor Díez Mateo</h1>
+            <p>Machine Learning, Data Science, Quantitative&nbsp;Systems</p>
+          </div>
+          <div class="actions">
+            <a class="button solid" href="mailto:aitor10mateo@gmail.com">Get in touch</a>
+            <a class="button" href="files/CV_AitorDiezMateo.pdf" target="_blank" rel="noopener noreferrer">View résumé</a>
+          </div>
         </div>
       </div>
-      <span id="hero-sentinel" aria-hidden="true"></span>
+    </section>
+
+    <div id="work">
+      <h2 class="sr-only">Projects</h2>
+
+      <section class="scene load" data-shape="load" data-fit="stretch">
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>Energy Load Forecasting</h3>
+            <p>A two-stage pipeline for short-term building energy loads that decouples daily load shape from peak magnitude, reaching R²&nbsp;=&nbsp;0.83 and a 26% improvement in explained variance over the strongest baseline.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/clustering-hybrid-load-forecasting" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> for Energy Load Forecasting</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene hedging" data-shape="hedging" data-fit="stretch">
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>Deep Reinforcement Learning for Option Hedging</h3>
+            <p>SAC and TD3 agents that learn to hedge S&amp;P&nbsp;500 options with realistic transaction costs from simulated price paths, evaluated out-of-sample on real market data from 2004 to 2025.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/DeepHedging" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> for Deep Reinforcement Learning for Option Hedging</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene ev" data-shape="ev" data-fit="stretch">
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>EV Charging Detection</h3>
+            <p>A rule-based algorithm that detects electric vehicle charging sessions directly from aggregate household power consumption, with no sub-metering or labeled data required. Published at Splitech 2026.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/algorithmic-thresholding-and-baseline-detection-for-ev-charging-detection" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> for EV Charging Detection</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene simpsons" data-shape="simpsons" data-fit="contain">
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>Simpsons DaVinci</h3>
+            <p>A comparative study of generative models (DCGAN, Wasserstein GAN, an Autoencoder-GAN, and StyleGAN2) trained to synthesize images in The Simpsons' cartoon style.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/Simpsons-DaVinci" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> for Simpsons DaVinci</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="about" id="about">
+      <div class="portrait">
+        <img src="images/aitor-828.webp" srcset="images/aitor-560.webp 560w, images/aitor-828.webp 828w" sizes="(min-width: 60rem) 34vw, 90vw" width="828" height="1035" loading="lazy" decoding="async" alt="Aitor smiling in a light blue shirt, with palm trees and a fountain behind">
+      </div>
+      <div class="bio">
+        <h2>Hi, I'm Aitor</h2>
+        <p class="lead">I'm a final-year Computer Engineering and Data Science &amp; AI student at the University of Deusto, applying machine learning to energy systems, optimization, and quantitative problems.</p>
+        <p class="lead">I care about ideas that hold up outside the notebook: interpretable models, honest evaluation, and results that still make sense on real data.</p>
+
+        <h3>Experience</h3>
+        <div class="entry">
+          <h4>Data Scientist Intern</h4>
+          <p class="meta">McKinsey &amp; Company, QuantumBlack<br>June 2026 - July 2026</p>
+          <p>Built an end-to-end GenAI pipeline that automatically extracts customer intents and interaction patterns from call-center transcriptions.</p>
+        </div>
+        <div class="entry">
+          <h4>Machine Learning Research Intern</h4>
+          <p class="meta">DeustoTech, Deusto Sustainable Research Group<br>Feb 2025 - June 2026</p>
+          <p>Researched data-driven methods for building energy systems under the supervision of <a href="https://www.robertogaray.com" target="_blank" rel="noopener noreferrer">Dr. Roberto Garay-Martinez</a>, co-authoring three peer-reviewed papers.</p>
+        </div>
+
+        <h3>Education</h3>
+        <div class="entry">
+          <h4>Dual B.Sc. in Computer Engineering and Data Science &amp; AI</h4>
+          <p class="meta">University of Deusto, Bilbao<br>Sept 2022 - June 2027</p>
+          <p>Average grade 9.30 / 10, with highest honors in ~40% of courses.</p>
+        </div>
+        <div class="entry">
+          <h4>Academic Exchange Program</h4>
+          <p class="meta">Wilfrid Laurier University, Waterloo, Canada<br>Sept 2026 - Dec 2026</p>
+        </div>
+
+        <h3>Publications</h3>
+        <div class="entry">
+          <h4>Hybrid Machine Learning Approach for Short-Term Load Forecasting in Small Commercial Buildings</h4>
+          <p class="meta">ITISE 2026 (Engineering Proceedings, MDPI)</p>
+        </div>
+        <div class="entry">
+          <h4>Algorithmic Thresholding and Baseline Detection for Residential EV Charging Event Identification</h4>
+          <p class="meta">Splitech 2026</p>
+        </div>
+        <div class="entry">
+          <h4>Structured Analysis of Heat Pump Usage in Buildings and Load Optimization for Optimal Management of Loads</h4>
+          <p class="meta">Splitech 2026</p>
+        </div>
+
+        <h3>Recognition</h3>
+        <div class="entry">
+          <h4>IBM OA6 University Challenge</h4>
+          <p class="meta">June 2026</p>
+          <p>National Finalist, architecting <em>Repsol Apex</em>, an agentic AI solution, under mentorship from IBM Consulting and Repsol's Head of Data &amp; AI.</p>
+        </div>
+        <div class="entry">
+          <h4>Ikasiker Research Fellowship</h4>
+          <p class="meta">Jan 2026 - June 2026</p>
+          <p>Competitive research grant from the Basque Government, ranked 1st in the Faculty of Engineering and 2nd university-wide.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="copy">
+        <h2>Get in touch</h2>
+        <a class="email" href="mailto:aitor10mateo@gmail.com">aitor10mateo<wbr>@gmail.com</a>
+        <p class="links">
+          <a class="link" href="https://www.linkedin.com/in/aitordiezmateo" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="link" href="https://github.com/aitorDiezMateo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="link" href="files/CV_AitorDiezMateo.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
+        </p>
+      </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer>
-    <p><span>© 2026 Aitor Díez Mateo</span> ·
-       <a href="https://www.linkedin.com/in/aitordiezmateo">LinkedIn</a> ·
-       <a href="https://github.com/aitorDiezMateo">GitHub</a>
-    </p>
+    <p>© 2026 Aitor Díez Mateo</p>
+    <p>The points on this page are sampled in your browser by small neural networks trained with flow matching. <a href="https://github.com/aitorDiezMateo/aitordiezmateo.github.io/tree/main/model" target="_blank" rel="noopener noreferrer">See how they were trained</a></p>
   </footer>
-
-  <script src="js/site-content.js"></script>
-  <script src="js/site-content-render.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/magnetic.js"></script>
-  <script src="js/hero-canvas.js"></script>
 </body>
 </html>
