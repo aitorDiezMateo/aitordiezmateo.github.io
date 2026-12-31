@@ -143,7 +143,9 @@ footer p + p { max-width: 62ch; }
   .ev .copy p:lang(es), .load .copy p:lang(es) { max-width: 48rem; }
 }
 @media (min-aspect-ratio: 101/100) and (min-height: 34.01rem) and (max-height: 48rem) and (min-width: 48rem) {
-  .ev .figure:lang(es) { top: 54%; }
+  .ev .figure { top: 54%; }
+  .load .copy { max-width: 72rem; }
+  .load .copy p { max-width: 48rem; }
 }
 
 /* Phones and upright tablets: the shape takes every pixel the text leaves free */
