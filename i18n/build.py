@@ -63,7 +63,7 @@ def main():
 
     page = page.replace('content="width=device-width, initial-scale=1"', put_aside('content="width=device-width, initial-scale=1"'))
     page = re.sub(r"(?<=>)[^<>\0]+(?=<)", text, page)
-    page = re.sub(r'\b(content|alt|aria-label|data-[a-z-]+)="([^"]+)"', attribute, page)
+    page = re.sub(r'\b(content|alt|aria-label|href|data-[a-z-]+)="([^"]+)"', attribute, page)
     page = re.sub(r"\0(\d+)\0", lambda m: aside[int(m[1])], page)
 
     unused = [english for english in [*table, *keep] if english not in used]

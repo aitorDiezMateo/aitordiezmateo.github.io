@@ -116,7 +116,6 @@ main, footer { position: relative; z-index: 1; }
 .portrait img { display: block; position: sticky; top: 12vh; width: 100%; height: auto; max-height: 76vh; object-fit: cover; border-radius: 1.25rem; }
 .about h2 { font-size: clamp(2.5rem, 5.4vw, 5rem); margin-bottom: 1.75rem; }
 .lead { font-size: clamp(1.1875rem, 1.7vw, 1.5rem); line-height: 1.45; max-width: 36em; }
-.lead + .lead { margin-top: 1rem; }
 .about h3 { font-size: 1.625rem; margin: 5rem 0 0.5rem; }
 .entry { padding-top: 1.4rem; max-width: 40rem; }
 .entry h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.35; }
@@ -157,7 +156,7 @@ footer p + p { max-width: 62ch; }
   .ev .copy { order: -1; }
   .ev .figure { margin-block: clamp(1.5rem, 4svh, 3.5rem) 0; }
   .contact h2 { font-size: clamp(1.5rem, 4vw, 2.75rem); }
-  .email { font-size: 12vw; }
+  .email { font-size: 11.2vw; }
 }
 @media (max-height: 42rem) and (max-aspect-ratio: 1/1) {
   .scene h3 { font-size: 1.75rem; }
@@ -180,7 +179,7 @@ footer p + p { max-width: 62ch; }
 }
 /* Upright tablets and phones on their side: portrait beside the introduction, then the details two by two */
 @media (min-width: 40rem) and (max-aspect-ratio: 1/1), (min-width: 40rem) and (max-width: 59.99rem) {
-  .email { font-size: min(6.8vw, 6rem); }
+  .email { font-size: min(6.4vw, 6rem); }
   .about { grid-template-columns: 1fr 1fr; gap: 5.5rem clamp(2rem, 6vw, 5rem); padding-block: 14vh 12vh; }
   .bio { display: contents; }
   .intro { align-self: center; }
