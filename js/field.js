@@ -49,7 +49,7 @@ out vec4 o;
 void main() { ivec2 i = ivec2(gl_FragCoord.xy); o = vec4(texelFetch(path, ivec3(i, k), 0).xy + .5 * dt * (texelFetch(v0, i, 0).xy + texelFetch(v1, i, 0).xy), 0, 1); }`;
 
 const POINTS = HEAD + `
-uniform sampler2DArray path; uniform int side; uniform float s, size, time, alpha, push; uniform vec2 view, center, scale, mouse;
+uniform sampler2DArray path; uniform int side; uniform float s, size, time, alpha, push, reach, lag, start; uniform vec2 view, center, scale, mouse; uniform vec3 ripple;
 uniform vec4 text[4]; uniform vec3 map[5];
 out vec4 color;
 float hash(float n) { return fract(sin(n) * 43758.5453); }
@@ -63,9 +63,15 @@ void main() {
   float r1 = hash(id * 12.9898), r2 = hash(id * 78.233);
   p += vec2(sin(time * (.6 + r1) + r2 * 40.), cos(time * (.6 + r2) + r1 * 40.)) * mix(5., 1.1, s);
   vec2 d = p - mouse;
-  p += normalize(d + 1e-3) * exp(-dot(d, d) / 9000.) * push * 58.;
+  p += normalize(d + 1e-3) * exp(-dot(d, d) / (reach * reach)) * push * reach * .61;
+  // Touch only: points trail behind the scroll, and a tap sends a ring through them
+  p.y += lag * (.15 + r1 * r1);
+  d = p - ripple.xy;
+  float ring = (length(d) - ripple.z * 620.) / 58.;
+  p += normalize(d + 1e-3) * exp(-ring * ring) * 46. * max(0., 1. - ripple.z);
+  // Curves that do not start at the screen edge fade in instead of being cut
+  float clear = mix(1., smoothstep(start, start + view.x * .11, p.x), step(1., start) * smoothstep(.6, 1., s));
   // Points fade under text, so it stays readable while the field is noise
-  float clear = 1.;
   for (int j = 0; j < 4; j++) {
     vec2 q = max(text[j].xy - p, p - text[j].zw);
     clear *= mix(.07, 1., smoothstep(-6., 46., length(max(q, 0.)) + min(max(q.x, q.y), 0.)));
@@ -83,21 +89,25 @@ const half = (h) => {
   return e ? s * 2 ** (e - 15) * (1 + f / 1024) : s * 2 ** -14 * (f / 1024);
 };
 
-function gaussian(count) {
-  const out = new Float32Array(count * 2);
+function gaussian(count, channels) {
+  const out = new Float32Array(count * channels);
   let seed = 5;
   const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < count; i++) {
     const r = Math.sqrt(-2 * Math.log(next())) * NOISE, a = next() * Math.PI * 2;
-    out[i * 2] = r * Math.cos(a);
-    out[i * 2 + 1] = r * Math.sin(a);
+    out[i * channels] = r * Math.cos(a);
+    out[i * channels + 1] = r * Math.sin(a);
   }
   return out;
 }
 
 export async function createField(canvas, side) {
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
-  if (!gl || !gl.getExtension("EXT_color_buffer_float")) return null;
+  if (!gl) return null;
+  const full = gl.getExtension("EXT_color_buffer_float");
+  if (!full && !gl.getExtension("EXT_color_buffer_half_float")) return null;
+  // Positions use two channels when the GPU can render to them, four half-floats otherwise
+  const [POSITION, FORMAT, CHANNELS] = full ? [gl.RG32F, gl.RG, 2] : [gl.RGBA16F, gl.RGBA, 4];
 
   const build = (vs, fs) => {
     const p = gl.createProgram();
@@ -146,9 +156,9 @@ export async function createField(canvas, side) {
     return { t, fb, w, h, ok: gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE };
   };
   const layers = [0, 1].map(() => surface(gl.RGBA16F, side * 8, side * 4));
-  const velocity = [0, 1].map(() => surface(gl.RG32F, side, side));
-  const zero = surface(gl.RG32F, side, side);
-  const moved = surface(gl.RG32F, side, side);
+  const velocity = [0, 1].map(() => surface(POSITION, side, side));
+  const zero = surface(POSITION, side, side);
+  const moved = surface(POSITION, side, side);
   if (![...layers, ...velocity, zero, moved].every((x) => x.ok)) return null;
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
@@ -199,7 +209,7 @@ export async function createField(canvas, side) {
   const PASSES = HALF.length * 2 + 1;
   let busy = null, stage = 0;
 
-  const noise = gaussian(side * side);
+  const noise = gaussian(side * side, CHANNELS);
 
   return {
     lost: () => gl.isContextLost(),
@@ -225,8 +235,8 @@ export async function createField(canvas, side) {
       m.weights = texture(gl.TEXTURE_2D);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 256, data.length / 1024, 0, gl.RGBA, gl.FLOAT, data);
       m.path = texture(gl.TEXTURE_2D_ARRAY);
-      gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.RG32F, side, side, STEPS + 1);
-      gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, 0, side, side, 1, gl.RG, gl.FLOAT, noise);
+      gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, POSITION, side, side, STEPS + 1);
+      gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, 0, side, side, 1, FORMAT, gl.FLOAT, noise);
       return m;
     },
 
@@ -274,6 +284,10 @@ export async function createField(canvas, side) {
       gl.uniform1f(u.time, f.time);
       gl.uniform1f(u.alpha, f.alpha);
       gl.uniform1f(u.push, f.push);
+      gl.uniform1f(u.reach, f.reach);
+      gl.uniform1f(u.lag, f.lag);
+      gl.uniform1f(u.start, f.start);
+      gl.uniform3f(u.ripple, f.ripple[0], f.ripple[1], f.ripple[2]);
       gl.uniform2f(u.view, f.view[0], f.view[1]);
       gl.uniform2f(u.center, f.center[0], f.center[1]);
       gl.uniform2f(u.scale, f.scale[0], f.scale[1]);

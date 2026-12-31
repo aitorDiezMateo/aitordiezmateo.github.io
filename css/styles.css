@@ -133,21 +133,30 @@ main, footer { position: relative; z-index: 1; }
 footer { display: flex; flex-wrap: wrap; gap: 0.75rem 3rem; justify-content: space-between; padding: 1.75rem var(--edge); font-size: 0.875rem; color: var(--dim); background: var(--bg); transition: background-color 0.5s; }
 footer p + p { max-width: 62ch; }
 
-@media (max-width: 47.99rem), (max-aspect-ratio: 1/1) {
-  .scene .copy, .ev .copy, .hedging .copy, .load .copy, .simpsons .copy { top: auto; bottom: 5%; right: var(--edge); width: auto; max-width: 38rem; transform: none; }
+/* Phones and upright tablets: the shape takes every pixel the text leaves free */
+@media (max-width: 47.99rem) and (min-height: 34.01rem), (max-aspect-ratio: 1/1) {
+  .pin { display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-bottom: clamp(1.75rem, 5svh, 4.5rem); }
+  .scene .figure { position: relative; inset: auto; margin: clamp(4.75rem, 9svh, 7rem) 0 clamp(1.5rem, 4svh, 3.5rem); }
+  .hero .figure, .simpsons .figure { margin-inline: var(--edge); }
+  .scene .copy { position: relative; inset: auto; width: auto; max-width: none; margin-inline: var(--edge); transform: none; }
+  .scene h3, .hero h1 { font-size: clamp(2.125rem, 7.6vw, 5.25rem); }
+  .scene .copy p { font-size: clamp(1.0625rem, 2.5vw, 1.5rem); max-width: 36em; }
   .hero .copy { display: block; }
   .hero .actions { margin-top: 1.5rem; }
-  .hero .figure { inset: 12% var(--edge) 40%; }
-  .simpsons .figure { inset: 9% var(--edge) 48%; }
-  .ev .figure, .load .figure, .hedging .figure { inset: 13% 0 53%; }
+  .ev .pin { grid-template-rows: auto minmax(0, 1fr); padding: clamp(5.25rem, 10svh, 8rem) 0 clamp(2rem, 7svh, 6rem); }
+  .ev .copy { order: -1; }
+  .ev .figure { margin-block: clamp(1.5rem, 4svh, 3.5rem) 0; }
+  .contact h2 { font-size: clamp(1.5rem, 4vw, 2.75rem); }
+  .email { font-size: 12vw; }
 }
-/* Small phones, upright and on their side */
 @media (max-height: 42rem) and (max-aspect-ratio: 1/1) {
   .scene h3 { font-size: 1.75rem; }
   .scene .copy p { font-size: 0.9375rem; line-height: 1.45; margin-block: 0.7rem 0.4rem; }
-  .scene:not(.hero) .figure { inset-block: 11% 57%; }
+  .scene .figure { margin-block: 4.25rem 1.25rem; }
+  .ev .figure { margin-block: 1.25rem 0; }
 }
-@media (max-height: 34rem) and (min-aspect-ratio: 1/1) {
+/* Phones on their side */
+@media (max-height: 34rem) and (min-aspect-ratio: 101/100) {
   .pin { min-height: 18rem; }
   .scene h3, .hero h1 { font-size: 1.75rem; }
   .scene .copy p { font-size: 0.9375rem; line-height: 1.45; margin-block: 0.6rem 0.4rem; }
@@ -157,7 +166,22 @@ footer p + p { max-width: 62ch; }
 }
 @media (max-width: 59.99rem) {
   .about { grid-template-columns: 1fr; padding-block: 14vh 10vh; }
-  .portrait img { position: static; max-height: none; max-width: 30rem; }
+  .portrait img { position: static; max-height: none; }
+}
+/* Upright tablets and phones on their side: portrait beside the introduction, then the details two by two */
+@media (min-width: 40rem) and (max-aspect-ratio: 1/1), (min-width: 40rem) and (max-width: 59.99rem) {
+  .email { font-size: min(6.8vw, 6rem); }
+  .about { grid-template-columns: 1fr 1fr; gap: 5.5rem clamp(2rem, 6vw, 5rem); padding-block: 14vh 12vh; }
+  .bio { display: contents; }
+  .intro { align-self: center; }
+  .about h2 { font-size: clamp(2.75rem, 7vw, 5rem); }
+  .portrait img { position: static; max-height: max(86svh, 20rem); object-position: 50% 40%; }
+  .group h3 { margin-top: 0; }
+}
+@media (max-height: 34rem) and (min-aspect-ratio: 101/100) {
+  .about { padding-top: 7rem; }
+  .about h2 { font-size: 2.75rem; margin-bottom: 1rem; }
+  .lead { font-size: 1.0625rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
@@ -165,5 +189,5 @@ footer p + p { max-width: 62ch; }
 @media print {
   #field, .theme { display: none; }
   .scene, .hero { height: auto; }
-  .pin, .scene .copy { position: static; height: auto; min-height: 0; transform: none; width: auto; }
+  .pin, .scene .copy { display: block; position: static; height: auto; min-height: 0; transform: none; width: auto; }
 }

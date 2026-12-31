@@ -24,12 +24,12 @@ def curve(d, xs, ys, width, fill=255):
     d.line([px(a, b) for a, b in zip(xs, ys)], fill=fill, width=width, joint="curve")
 
 
-def lettering(lines, font_path, width, leading=1.0, tracking=0.12):
+def lettering(lines, font_path, width, leading=1.0, tracking=0.12, axes=(125, 860), stretch=1.0):
     im, d = canvas()
 
     def font(size):
         f = ImageFont.truetype(font_path, size)
-        f.set_variation_by_axes([125, 860])  # width, weight
+        f.set_variation_by_axes(list(axes))  # width, weight
         return f
 
     def measure(text, size):
@@ -48,6 +48,10 @@ def lettering(lines, font_path, width, leading=1.0, tracking=0.12):
         for c in text:
             d.text((x, top + i * gap), c, font=f, fill=255, anchor="ls")
             x += f.getlength(c) + tracking * size
+    if stretch != 1:
+        im = im.resize((W, int(H * stretch)), Image.LANCZOS)
+        top = (im.height - H) // 2
+        im = im.crop((0, top, W, top + H))
     return im
 
 
@@ -126,7 +130,7 @@ def price_paths():
 def build(name, font_path, image_path):
     return {
         "name": lambda: lettering(["AITOR"], font_path, 3.5),
-        "name-tall": lambda: lettering(["AI", "TOR"], font_path, 2.3, leading=1.22, tracking=0.08),
+        "name-tall": lambda: lettering(["AI", "TOR"], font_path, 1.92, leading=1.16, tracking=0.07, axes=(88, 900), stretch=1.22),
         "simpsons": lambda: face(image_path),
         "ev": ev_charging,
         "load": load_profiles,

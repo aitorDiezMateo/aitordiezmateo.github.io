@@ -26,7 +26,7 @@ const MAPS = {
 };
 
 /* Half-extent of each trained shape in its own coordinates */
-const EXTENT = { name: [1.76, 0.36], "name-tall": [1.16, 0.78], simpsons: [0.84, 1.1], ev: [1.72, 1.02], load: [1.72, 1.08], hedging: [1.72, 1.1] };
+const EXTENT = { name: [1.76, 0.36], "name-tall": [0.96, 1.0], simpsons: [0.84, 1.1], ev: [1.72, 1.02], load: [1.72, 1.08], hedging: [1.72, 1.1] };
 
 let field = document.getElementById("field");
 const scenes = [...document.querySelectorAll(".scene")].map((el) => ({ el, figure: el.querySelector(".figure"), fit: el.dataset.fit }));
@@ -49,6 +49,7 @@ function measure() {
     const [ex, ey] = EXTENT[s.shape];
     const sx = box.width / 2 / ex, sy = box.height / 2 / ey, both = Math.min(sx, sy);
     s.center = [box.left + box.width / 2, box.top - pin.top + box.height / 2];
+    s.start = s.el.hasAttribute("data-fade") ? Math.max(0, box.left) : 0;
     s.scale = s.fit === "stretch" ? [sx, sy] : [both, both];
   }
 }
@@ -81,7 +82,7 @@ const at = (u) => {
 
 /* Live version: the networks run on the visitor's GPU */
 async function live() {
-  const side = Math.min(innerWidth, innerHeight) < 600 ? 128 : 192;
+  const side = Math.min(innerWidth, innerHeight) < 600 ? 144 : 192;
   const gpu = await createField(field, side).catch(() => null);
   if (!gpu) return false;
 
@@ -98,6 +99,17 @@ async function live() {
   let push = 0, pushTo = 0;
   addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mouse[0] = e.clientX; mouse[1] = e.clientY; pushTo = 1; } });
   root.addEventListener("pointerleave", () => (pushTo = 0));
+  // On touch screens points part around the finger, ring out from a tap and trail the scroll
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const ripple = [0, 0, 1];
+  let reach = 95, lag = 0, scrolled = scrollY;
+  if (touch) {
+    reach = clamp(Math.min(innerWidth, innerHeight) * 0.24, 90, 170);
+    const follow = (e) => { mouse[0] = e.touches[0].clientX; mouse[1] = e.touches[0].clientY; pushTo = 1; };
+    addEventListener("touchstart", (e) => { follow(e); ripple.splice(0, 3, mouse[0], mouse[1], 0); }, { passive: true });
+    addEventListener("touchmove", follow, { passive: true });
+    for (const end of ["touchend", "touchcancel"]) addEventListener(end, () => (pushTo = 0), { passive: true });
+  }
 
   let u = target(), shown = 0, born = 0, last = performance.now(), passes = gpu.PASSES, slow = 0, running = true;
   const map = [...MAPS[root.dataset.theme]], text = new Float32Array(16);
@@ -110,6 +122,12 @@ async function live() {
 
     u += (target() - u) * (1 - Math.exp(-dt * 7));
     shown += (visibility() - shown) * (1 - Math.exp(-dt * 7));
+    if (touch) {
+      const speed = dt ? (scrollY - scrolled) / dt : 0;
+      scrolled = scrollY;
+      lag += (clamp(speed * 0.06, -130, 130) - lag) * (1 - Math.exp(-dt * 8));
+      ripple[2] = Math.min(1, ripple[2] + dt / 0.9);
+    }
     push += (pushTo - push) * (1 - Math.exp(-dt * 9));
     MAPS[root.dataset.theme].forEach((c, i) => (map[i] += (c - map[i]) * (1 - Math.exp(-dt * 7))));
 
@@ -138,9 +156,9 @@ async function live() {
     }
     const area = Math.sqrt((view[0] * view[1]) / (side * side));
     gpu.draw(model, {
-      s: seen, alpha: shown, time: now / 1000, view, map, text, mouse, push,
+      s: seen, alpha: shown, time: now / 1000, view, map, text, mouse, push, reach, lag, ripple, start: scene.start,
       center: mix(noiseFit.center, scene.center), scale: mix(noiseFit.scale, scene.scale),
-      size: clamp(area * 0.44, 1.7, 3.4) * dpr,
+      size: clamp(area * 0.44, touch ? 1.9 : 1.7, 3.4) * dpr,
     });
     requestAnimationFrame(frame);
   }
