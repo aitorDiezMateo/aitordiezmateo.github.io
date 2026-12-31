@@ -17,8 +17,8 @@ FIXED = [
     (f'<link rel="canonical" href="{SITE}">', f'<link rel="canonical" href="{SITE}es/">'),
     (f'<meta property="og:url" content="{SITE}">', f'<meta property="og:url" content="{SITE}es/">'),
     ('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="es_ES">'),
-    ('<a class="pill" id="language" href="/es/" hreflang="es" lang="es" aria-label="ES, ver en español">ES</a>',
-     '<a class="pill" id="language" href="/" hreflang="en" lang="en" aria-label="EN, view in English">EN</a>'),
+    ('<a class="pill languages" id="language" href="/es/" hreflang="es" lang="es" aria-label="EN ES, ver en español"><span class="on">EN</span><span>ES</span></a>',
+     '<a class="pill languages" id="language" href="/" hreflang="en" lang="en" aria-label="EN ES, view in English"><span>EN</span><span class="on">ES</span></a>'),
 ]
 
 
