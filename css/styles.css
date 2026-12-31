@@ -74,13 +74,13 @@ main, footer { position: relative; z-index: 1; }
 .corner { position: fixed; z-index: 2; top: clamp(1rem, 2.4vw, 1.75rem); right: var(--edge); display: flex; gap: 0.5rem; }
 /* The filled half is the language being read */
 .languages { display: flex; padding: 0.3em; }
-.languages span { padding: 0.65em 0.8em; border-radius: 99px; }
-.languages .on { background: var(--ink); color: var(--bg); }
+.languages a { padding: 0.65em 0.8em; border-radius: 99px; text-decoration: none; transition: background-color 0.3s, color 0.3s; }
+.languages [aria-current] { background: var(--ink); color: var(--bg); }
 .button.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 @media (hover: hover) {
-  .pill:hover, .button:hover { background: var(--mark); color: var(--on-mark); border-color: var(--mark); }
+  button.pill:hover, .button:hover, .languages a:not([aria-current]):hover { background: var(--mark); color: var(--on-mark); border-color: var(--mark); }
 }
-.pill:active, .button:active { transform: scale(0.97); }
+button.pill:active, .button:active { transform: scale(0.97); }
 .pill:focus-visible, .button:focus-visible { border-radius: 99px; }
 
 .link { font-weight: 600; display: inline-block; padding-block: 0.4rem; }
@@ -136,11 +136,11 @@ main, footer { position: relative; z-index: 1; }
 footer { display: flex; flex-wrap: wrap; gap: 0.75rem 3rem; justify-content: space-between; padding: 1.75rem var(--edge); font-size: 0.875rem; color: var(--dim); background: var(--bg); transition: background-color 0.5s; }
 footer p + p { max-width: 62ch; }
 
-/* Spanish titles run longer: give them width so the text stays as tall as in English */
+/* Spanish and Basque titles run longer: give them width so the text stays as tall as in English */
 @media (min-aspect-ratio: 101/100) and (min-height: 34.01rem) and (min-width: 48rem) {
-  .ev .copy:lang(es) { max-width: 58rem; }
-  .load .copy:lang(es) { max-width: 72rem; }
-  .ev .copy p:lang(es), .load .copy p:lang(es) { max-width: 48rem; }
+  .ev .copy:not(:lang(en)) { max-width: 58rem; }
+  .load .copy:not(:lang(en)) { max-width: 72rem; }
+  .ev .copy p:not(:lang(en)), .load .copy p:not(:lang(en)) { max-width: 48rem; }
 }
 @media (min-aspect-ratio: 101/100) and (min-height: 34.01rem) and (max-height: 48rem) and (min-width: 48rem) {
   .ev .figure { top: 54%; }

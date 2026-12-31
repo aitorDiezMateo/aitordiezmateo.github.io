@@ -216,7 +216,8 @@ function still() {
 /* Changing language keeps the place: texts differ in length, so remember the block and how far into it */
 const blocks = [...document.querySelectorAll(".scene, .portrait, .intro, .group, .contact")];
 const line = () => innerHeight * 0.4;
-document.getElementById("language").addEventListener("click", () => {
+document.querySelector(".languages").addEventListener("click", (e) => {
+  if (!e.target.closest("a:not([aria-current])")) return;
   const box = (el) => el.getBoundingClientRect();
   const i = blocks.findLastIndex((el) => box(el).top <= line());
   if (scrollY < 1 || i < 0) return;

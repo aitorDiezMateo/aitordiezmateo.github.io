@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="eu" data-theme="light">
+<head>
+  <!-- Written by i18n/build.py: edit index.html and i18n/eu.json instead -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aitor Díez Mateo | Machine Learning eta Datuen Zientzia</title>
+  <meta name="description" content="Aitor Díez Mateo, Informatikako Ingeniaritzako eta Datuen Zientzia eta AAko ikaslea. Machine learning sistemak garatzen ditut energia-iragarpenerako, optimizaziorako eta finantza kuantitatiboetarako.">
+  <link rel="canonical" href="https://aitordiez.com/eu/">
+  <link rel="alternate" hreflang="en" href="https://aitordiez.com/">
+  <link rel="alternate" hreflang="es" href="https://aitordiez.com/es/">
+  <link rel="alternate" hreflang="eu" href="https://aitordiez.com/eu/">
+  <link rel="alternate" hreflang="x-default" href="https://aitordiez.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aitordiez.com/eu/">
+  <meta property="og:locale" content="eu_ES">
+  <meta property="og:title" content="Aitor Díez Mateo">
+  <meta property="og:description" content="Machine Learning, Datuen Zientzia, AA Aplikatua">
+  <meta property="og:image" content="https://aitordiez.com/images/og-eu.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e8ecee">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>
+    try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+  <link rel="preload" href="/fonts/MonaSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work">Joan proiektuetara</a>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="corner">
+    <nav class="pill languages" aria-label="Hizkuntza">
+      <a href="/" hreflang="en" lang="en" aria-label="EN, English">EN</a>
+      <a href="/es/" hreflang="es" lang="es" aria-label="ES, español">ES</a>
+      <a href="/eu/" hreflang="eu" lang="eu" aria-label="EU, euskara" aria-current="true">EU</a>
+    </nav>
+    <button class="pill" type="button" id="theme" aria-label="Aldatu gai ilunera" data-dark="Iluna" data-dark-label="Aldatu gai ilunera" data-light="Argia" data-light-label="Aldatu gai argira">Iluna</button>
+  </div>
+
+  <main>
+    <section class="scene hero" data-shape="name" data-shape-tall="name-tall" data-fit="contain">
+      <div class="pin">
+        <div class="figure"></div>
+        <div class="copy">
+          <div>
+            <h1>Aitor Díez Mateo</h1>
+            <p>Machine Learning, Datuen&nbsp;Zientzia, AA&nbsp;Aplikatua</p>
+          </div>
+          <div class="actions">
+            <a class="button solid" href="mailto:aitordiezmateo@gmail.com">Kontaktua</a>
+            <a class="button" href="/files/CV_AitorDiezMateo_EU.pdf" target="_blank" rel="noopener noreferrer">Ikusi CVa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="work">
+      <h2 class="sr-only">Proiektuak</h2>
+
+      <section class="scene load" data-shape="load" data-fit="stretch" data-fade>
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>Energia-kargaren iragarpena</h3>
+            <p>Eraikinen energia-karga epe laburrean iragartzeko bi etapako pipelinea. Eguneko kurbaren forma eta puntaren magnitudea bereizten ditu, eta R²&nbsp;=&nbsp;0,83 lortzen du: %&nbsp;26ko hobekuntza azaldutako bariantzan, erreferentziako eredurik onenaren aldean. ITISE&nbsp;2026n argitaratua.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/clustering-hybrid-load-forecasting" target="_blank" rel="noopener noreferrer">Ikusi kodea<span class="sr-only"> (Energia-kargaren iragarpena)</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene hedging" data-shape="hedging" data-fit="stretch">
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>Aukera finantzarioen estaldura Deep Reinforcement Learning bidez</h3>
+            <p>SAC eta TD3 agenteek S&amp;P&nbsp;500 indizeko aukerak estaltzen ikasten dute, simulatutako prezio-ibilbideetatik abiatuta eta transakzio-kostu errealistekin. Laginetik kanpo ebaluatu dira, 2004tik 2025era arteko merkatuko datu errealekin.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/DeepHedging" target="_blank" rel="noopener noreferrer">Ikusi kodea<span class="sr-only"> (Aukera finantzarioen estaldura Deep Reinforcement Learning bidez)</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene ev" data-shape="ev" data-fit="stretch" data-fade>
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>Ibilgailu elektrikoen kargaren detekzioa</h3>
+            <p>Arauetan oinarritutako algoritmo bat, ibilgailu elektrikoen karga-saioak zuzenean etxeko kontsumo elektriko osoan detektatzen dituena, kontagailu gehigarririk eta datu etiketaturik gabe. SpliTech&nbsp;2026n argitaratua.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/algorithmic-thresholding-and-baseline-detection-for-ev-charging-detection" target="_blank" rel="noopener noreferrer">Ikusi kodea<span class="sr-only"> (Ibilgailu elektrikoen kargaren detekzioa)</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene simpsons" data-shape="simpsons" data-fit="contain">
+        <div class="pin">
+          <div class="figure"></div>
+          <div class="copy">
+            <h3>Simpsons DaVinci</h3>
+            <p>Eredu sortzaileen azterketa konparatiboa: DCGAN, Wasserstein GAN, Autoencoder-GAN bat eta StyleGAN2, The Simpsons telesaileko marrazki-estiloko irudiak sintetizatzeko entrenatuta.</p>
+            <a class="link" href="https://github.com/aitorDiezMateo/Simpsons-DaVinci" target="_blank" rel="noopener noreferrer">Ikusi kodea<span class="sr-only"> (Simpsons DaVinci)</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="about" id="about">
+      <div class="portrait">
+        <img src="/images/aitor-828.webp" srcset="/images/aitor-560.webp 560w, /images/aitor-828.webp 828w" sizes="(min-width: 60rem) 34vw, 90vw" width="828" height="1035" loading="lazy" decoding="async" alt="Aitor irribarrez, alkandora urdin argi batekin, atzean palmondoak eta iturri bat dituela">
+      </div>
+      <div class="bio">
+        <div class="intro">
+          <h2>Kaixo, Aitor naiz</h2>
+          <p class="lead">AA aplikatuan lan egiten dut: machine learningaren aurrerapenak sistema bihurtzen ditut, datu errealekin modu fidagarrian funtziona dezaten eta benetako erabakiak hartzen lagun dezaten.</p>
+        </div>
+
+        <div class="group">
+          <h3>Esperientzia</h3>
+          <div class="entry">
+            <h4>Data Scientist praktiketan</h4>
+            <p class="meta">McKinsey &amp; Company, QuantumBlack<br>2026ko ekaina - uztaila</p>
+            <p>GenAI pipeline oso bat garatu nuen modu independentean. Call centerreko transkripzioetatik bezeroen asmoak eta interakzio-ereduak automatikoki ateratzen ditu, agenteen prestakuntzarako eta coachingerako oinarri analitiko gisa.</p>
+          </div>
+          <div class="entry">
+            <h4>Ikerketa-bekaduna Datuen Zientzian eta Machine Learningean</h4>
+            <p class="meta">DeustoTech, Deusto Sustainable Research Group<br>2025eko otsaila - 2026ko ekaina (lankidetza abian)</p>
+            <p>Eraikinetako energia-sistemei aplikatutako datuen zientzian ikertu nuen, <a href="https://www.robertogaray.com" target="_blank" rel="noopener noreferrer">Roberto Garay-Martinez</a> doktorearen gidaritzapean, eta kongresuetako hiru artikuluren lehen egilea naiz.</p>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Prestakuntza</h3>
+          <div class="entry">
+            <h4>Informatikako Ingeniaritza + Datuen Zientzia eta Adimen Artifiziala gradu bikoitza</h4>
+            <p class="meta">Deustuko Unibertsitatea, Bilbo<br>2022ko iraila - 2027ko ekaina (aurreikusita)</p>
+            <p>Batez besteko nota: 9,22 / 10 Informatikako Ingeniaritzan eta 9,27 / 10 Datuen Zientzian eta AAn. Ohorezko matrikula 18 irakasgaitan.</p>
+          </div>
+          <div class="entry">
+            <h4>Truke akademikoko programa</h4>
+            <p class="meta">Wilfrid Laurier University, Waterloo, Kanada<br>2026ko iraila - abendua</p>
+            <p>Batez besteko nota: 11,8 / 12. A+ Introduction to Game Theory, Data Mining, Artificial Intelligence eta Android Programming irakasgaietan; A Programming for Big Data irakasgaian.</p>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Argitalpenak</h3>
+          <div class="entry">
+            <h4 lang="en"><a href="https://doi.org/10.3390/engproc2026155004" target="_blank" rel="noopener noreferrer">Hybrid Machine Learning Approach for Short-Term Load Forecasting in Small Commercial Buildings</a></h4>
+            <p class="meta">ITISE 2026 (Engineering Proceedings, MDPI)</p>
+          </div>
+          <div class="entry">
+            <h4 lang="en"><a href="https://doi.org/10.23919/SpliTech70133.2026.11685623" target="_blank" rel="noopener noreferrer">Algorithmic Thresholding and Baseline Detection for Residential EV Charging Event Identification</a></h4>
+            <p class="meta">SpliTech 2026</p>
+          </div>
+          <div class="entry">
+            <h4 lang="en"><a href="https://doi.org/10.23919/SpliTech70133.2026.11685562" target="_blank" rel="noopener noreferrer">Structured Analysis of Heat Pump Usage in Buildings and Load Optimization for Optimal Management of Loads</a></h4>
+            <p class="meta">SpliTech 2026</p>
+            <p>Bertsio hedatua <em>Energy</em> (Elsevier) aldizkariaren gonbidapenez, bidalita eta berrikuspen-prozesuan.</p>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Sariak eta bekak</h3>
+          <div class="entry">
+            <h4>Ikasiker lankidetza-beka</h4>
+            <p class="meta">2026ko urtarrila - ekaina</p>
+            <p>Eusko Jaurlaritzaren ikerketa-beka lehiakorra: lehen postua Ingeniaritza Fakultatean eta bigarrena unibertsitate osoan.</p>
+          </div>
+          <div class="entry">
+            <h4>IBM OA6, estatuko finalista</h4>
+            <p class="meta">2026ko ekaina</p>
+            <p>Deustuko Unibertsitateko fasearen irabazlea eta estatuko finalista, AAn oinarritutako negozio-ideien IBM Consultingen lehiaketan. Proposamena: <em>Repsol Apex</em>, Repsolentzako AA agentikoko soluzio bat, IBM Consultingen eta Repsoleko Head of Data &amp; AIren mentoretzarekin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="copy">
+        <h2>Kontaktua</h2>
+        <a class="email" href="mailto:aitordiezmateo@gmail.com">aitordiezmateo<wbr>@gmail.com</a>
+        <p class="links">
+          <a class="link" href="https://www.linkedin.com/in/aitordiezmateo" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="link" href="https://github.com/aitorDiezMateo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="link" href="https://orcid.org/0009-0007-5311-2419" target="_blank" rel="noopener noreferrer">ORCID</a>
+          <a class="link" href="/files/CV_AitorDiezMateo_EU.pdf" target="_blank" rel="noopener noreferrer">CVa</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Aitor Díez Mateo</p>
+    <p>Orri honetako puntuak neurona-sare txikiek sortzen dituzte zure nabigatzailean, flow matching bidez entrenatuta. <a href="https://github.com/aitorDiezMateo/aitordiezmateo.github.io/tree/main/model" target="_blank" rel="noopener noreferrer">Ikusi nola entrenatu diren</a></p>
+  </footer>
+</body>
+</html>
